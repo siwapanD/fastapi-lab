@@ -15,6 +15,37 @@ uv sync --locked
 
 แต่ละ branch มี `README.md` ของตัวเอง (อ่านหลัง switch) branch `main` เก็บเฉพาะของที่ใช้ร่วมกัน
 
+## เครื่องใหม่: clone แล้วสร้าง venv พร้อมรัน
+
+ติดตั้ง Git และ [uv](https://docs.astral.sh/uv/getting-started/installation/) ก่อน (Windows: `winget install --id=astral-sh.uv -e` แล้วเปิด PowerShell ใหม่)
+
+**Windows PowerShell — เวอร์ชันเต็ม:**
+
+```powershell
+git clone --branch version/full https://github.com/siwapanD/fastapi-lab.git
+cd fastapi-lab
+powershell -File .\setup.ps1
+uv run --locked python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+**Windows PowerShell — เวอร์ชันเบา:**
+
+```powershell
+git clone --branch version/simple https://github.com/siwapanD/fastapi-lab.git
+cd fastapi-lab
+powershell -File .\setup.ps1
+uv run --locked python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+macOS/Linux ใช้คำสั่ง clone และรันเดียวกัน แต่เปลี่ยนบรรทัด setup เป็น `sh setup.sh` หาก PowerShell ไม่อนุญาตสคริปต์ ใช้ `uv sync --locked` โดยตรงแทน แล้วคัดลอก `.env.example` เป็น `.env` เฉพาะเมื่อยังไม่มีไฟล์นี้
+
+เปิด http://127.0.0.1:8000/docs และทดสอบด้วย `uv run --locked python -m unittest -v`
+
+- สคริปต์ setup อยู่ในทั้ง `version/full` และ `version/simple` โดยใช้ Python/แพ็กเกจตาม `.python-version` และ `uv.lock` ไม่ต้อง activate venv
+- ไม่ push `.venv` เพราะผูกกับเครื่องและระบบปฏิบัติการ ให้สร้างใหม่ทุกเครื่อง ครั้งแรกต้องมีอินเทอร์เน็ต
+- สคริปต์สร้าง `.env` จากตัวอย่างเฉพาะเมื่อยังไม่มีไฟล์ ไม่ทับ key เดิม แก้ `LLM_API_KEY` เองหากต้องการ AI; ไม่ใส่ key ก็ใช้ API และแชทตามกติกาได้
+- `.env` และ `.venv/` ถูก ignore ไม่ถูกส่งขึ้น GitHub
+
 ## ไม่มีเน็ตหรือไม่อยากโหลดไลบรารีใหม่
 
 โฟลเดอร์ `offline/` เก็บไลบรารีของทั้งสอง branch ไว้ให้แล้ว (macOS, Windows, Linux) ดูวิธีใช้ที่ `offline/README.md` ส่วนไฟล์ไลบรารีในโฟลเดอร์ `wheels` ไม่ถูกเก็บใน git ให้ผู้สอนแจกไฟล์เอง
