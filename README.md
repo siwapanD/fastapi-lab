@@ -21,8 +21,7 @@ uv sync --locked
 |---|---|
 | `LLM_BASE_URL` | `https://llm.wu.ac.th/v1` (รูปแบบเดียวกับ OpenAI) |
 | `LLM_API_KEY` | key ที่ผู้สอนแจก **ห้าม commit** (`.env` ถูก ignore แล้ว) |
-| `LLM_MODEL` | `qwen4-35b` (หลัก) |
-| `LLM_FALLBACK_MODEL` | `glm-4.7-flash` (ใช้เมื่อโมเดลหลักล้มเหลว) |
+| `LLM_MODEL` | `qwen4-35b` (ใช้ตัวเดียว ไม่มีตัวสำรอง) |
 
 ลองด้วย curl:
 

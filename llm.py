@@ -1,7 +1,7 @@
 """ตัวเรียก LLM กลางของโปรเจกต์ (ใช้ไลบรารีมาตรฐานของ Python เท่านั้น ใช้ได้ทุก branch)
 
 อ่านค่าจากตัวแปรสภาพแวดล้อม หรือไฟล์ .env ในโฟลเดอร์นี้:
-  LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, LLM_FALLBACK_MODEL
+  LLM_BASE_URL, LLM_API_KEY, LLM_MODEL
 """
 import json
 import os
@@ -49,10 +49,10 @@ def _call(model: str, messages: list[dict], json_mode: bool, max_tokens: int, ti
 
 
 def chat(messages: list[dict], *, json_mode: bool = False, max_tokens: int = 600, timeout: int = 60) -> str:
-    """ลองโมเดลหลัก (LLM_MODEL) ก่อน ถ้าล้มเหลวลองโมเดลสำรอง (LLM_FALLBACK_MODEL)"""
+    """เรียกโมเดลเดียวคือ LLM_MODEL (ค่าเริ่มต้น qwen4-35b) ไม่มีโมเดลสำรอง"""
     if not available():
         raise LLMError("ยังไม่ได้ตั้ง LLM_API_KEY ใน .env")
-    models = [m for m in (os.getenv("LLM_MODEL", "qwen4-35b"), os.getenv("LLM_FALLBACK_MODEL", "glm-4.7-flash")) if m]
+    models = [os.getenv("LLM_MODEL") or "qwen4-35b"]
     last: Exception | None = None
     for model in models:
         try:
