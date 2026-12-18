@@ -36,3 +36,7 @@ curl https://llm.wu.ac.th/v1/chat/completions \
 ลองผ่านโค้ด: `uv run --locked python llm.py` (ไฟล์ `llm.py` ใช้ไลบรารีมาตรฐาน ไม่ต้องลงแพ็กเกจเพิ่ม)
 
 **หมายเหตุ:** ถ้า LLM ใช้ไม่ได้ ทั้งสองเวอร์ชันยังทำงานแบบแชทถามทีละช่องโดยไม่ใช้ AI
+
+## ไฟล์ใน branch นี้
+
+`main` เก็บเฉพาะของที่ใช้ร่วมกัน: `llm.py`, `.env.example`, `.gitignore` และ README นี้ โค้ดแลบอยู่ใน `version/full` และ `version/simple`
