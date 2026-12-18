@@ -1,0 +1,13 @@
+[project]
+name = "fastapi-flight-post-lab"
+version = "1.0.0"
+requires-python = "==3.11.14"
+dependencies = [
+    "fastapi>=0.135,<1",
+    "pydantic>=2.12,<3",
+    "scikit-learn>=1.8,<1.9",
+    "uvicorn>=0.41,<1",
+]
+
+[dependency-groups]
+dev = ["httpx2"]
