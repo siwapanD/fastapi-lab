@@ -7,6 +7,8 @@
 1. แตก ZIP แล้วเปิด Terminal หรือ PowerShell ในโฟลเดอร์ `fastapi-flight-post-lab` ที่มี `pyproject.toml` ติดตั้ง [uv](https://docs.astral.sh/uv/getting-started/installation/) หากเครื่องยังไม่มี เปิดเทอร์มินัลใหม่แล้วรัน `uv --version`
 2. รันคำสั่งด้านล่าง `uv` จะจัดหา **Python 3.11.14** ตาม `.python-version` สร้าง `.venv` ในเครื่องนี้ และลงไลบรารีตาม `uv.lock` ครั้งแรกต้องมีอินเทอร์เน็ต แต่ไม่ต้องล็อกอิน Kaggle หรือใช้ API key ไม่ต้องคัดลอก `.venv` จากเครื่องอื่น
 
+ทางลัดหลัง clone จาก GitHub: Windows รัน `powershell -File .\setup.ps1` ส่วน macOS/Linux รัน `sh setup.sh` สคริปต์จะสร้าง `.venv` และคัดลอก `.env.example` เป็น `.env` เฉพาะเมื่อยังไม่มีไฟล์ `.env`
+
 ```console
 uv sync --locked
 uv run --locked python --version
