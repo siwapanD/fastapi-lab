@@ -7,6 +7,8 @@
 1. ติดตั้ง [uv ตามคู่มือทางการ](https://docs.astral.sh/uv/getting-started/installation/) หนึ่งครั้งต่อเครื่อง เช่น Windows ใช้ `winget install --id=astral-sh.uv -e` หรือ macOS ที่มี Homebrew ใช้ `brew install uv` เปิด Terminal ใหม่แล้วตรวจด้วย `uv --version`
 2. แตก ZIP แล้วเปิด Terminal **ในโฟลเดอร์ที่มี `pyproject.toml`** ใช้คำสั่งเดียวกันทั้ง Windows, macOS และ Linux:
 
+ทางลัดหลัง clone จาก GitHub: Windows รัน `powershell -File .\setup.ps1` ส่วน macOS/Linux รัน `sh setup.sh` สคริปต์จะสร้าง `.venv` และคัดลอก `.env.example` เป็น `.env` เฉพาะเมื่อยังไม่มีไฟล์ `.env`
+
 ```sh
 uv sync --locked
 uv run --locked python --version
